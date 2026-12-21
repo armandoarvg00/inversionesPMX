@@ -303,6 +303,10 @@
                 </div>
 
                 <div class="card-body p-0">
+                    <p class="text-sm px-3 mb-2">
+                        <span class="badge bg-warning text-dark">Datos simulados</span>
+                        Haz clic en un activo para ver su gráfica.
+                    </p>
                     <div class="table-responsive">
                         <table class="table mb-0 align-middle" id="marketsTable">
                             <tbody>
@@ -393,12 +397,176 @@
                                             'change'=> -1492,
                                             'direction' => 'down',
                                         ],
+                                        // Valores de demostración, no son precios de mercado
+                                        [
+                                            'symbol' => 'EURUSD',
+                                            'name'   => 'Euro / US Dollar',
+                                            'flag'   => 'eu',
+                                            'category' => 'forex',
+                                            'sell'  => 1.1,
+                                            'buy'   => 1.1008,
+                                            'change'=> 4.2,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'USDMXN',
+                                            'name'   => 'US Dollar / Mexican Peso',
+                                            'flag'   => 'us',
+                                            'category' => 'forex',
+                                            'sell'  => 18,
+                                            'buy'   => 18.02,
+                                            'change'=> -35,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'CORN',
+                                            'name'   => 'Maíz',
+                                            'flag'   => 'corn',
+                                            'category' => 'commodities',
+                                            'sell'  => 450,
+                                            'buy'   => 450.75,
+                                            'change'=> 3.5,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'COFFEE',
+                                            'name'   => 'Café',
+                                            'flag'   => 'coffee',
+                                            'category' => 'commodities',
+                                            'sell'  => 300,
+                                            'buy'   => 300.6,
+                                            'change'=> -2.4,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'COCOA',
+                                            'name'   => 'Cacao',
+                                            'flag'   => 'cocoa',
+                                            'category' => 'commodities',
+                                            'sell'  => 6000,
+                                            'buy'   => 6012,
+                                            'change'=> 48,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'XAUUSD',
+                                            'name'   => 'Oro / US Dollar',
+                                            'flag'   => 'gold',
+                                            'category' => 'commodities',
+                                            'sell'  => 4000,
+                                            'buy'   => 4000.8,
+                                            'change'=> 12.5,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'XAGUSD',
+                                            'name'   => 'Plata / US Dollar',
+                                            'flag'   => 'silver',
+                                            'category' => 'commodities',
+                                            'sell'  => 50,
+                                            'buy'   => 50.05,
+                                            'change'=> -0.6,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'WTI',
+                                            'name'   => 'Petróleo WTI',
+                                            'flag'   => 'oil',
+                                            'category' => 'commodities',
+                                            'sell'  => 65,
+                                            'buy'   => 65.05,
+                                            'change'=> 0.9,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'AAPL',
+                                            'name'   => 'Apple',
+                                            'flag'   => 'us',
+                                            'category' => 'stocks',
+                                            'sell'  => 250,
+                                            'buy'   => 250.2,
+                                            'change'=> 1.8,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'FEMSA',
+                                            'name'   => 'Fomento Económico Mexicano',
+                                            'flag'   => 'mx',
+                                            'category' => 'stocks',
+                                            'sell'  => 180,
+                                            'buy'   => 180.3,
+                                            'change'=> -1.2,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'GMODELO',
+                                            'name'   => 'Grupo Modelo',
+                                            'flag'   => 'mx',
+                                            'category' => 'stocks',
+                                            'sell'  => 150,
+                                            'buy'   => 150.3,
+                                            'change'=> 0.7,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'GFNORTE',
+                                            'name'   => 'Grupo Financiero Banorte',
+                                            'flag'   => 'mx',
+                                            'category' => 'stocks',
+                                            'sell'  => 170,
+                                            'buy'   => 170.3,
+                                            'change'=> 2.1,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'META',
+                                            'name'   => 'Meta Platforms',
+                                            'flag'   => 'us',
+                                            'category' => 'stocks',
+                                            'sell'  => 650,
+                                            'buy'   => 650.5,
+                                            'change'=> -5.4,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'TSLA',
+                                            'name'   => 'Tesla',
+                                            'flag'   => 'us',
+                                            'category' => 'stocks',
+                                            'sell'  => 400,
+                                            'buy'   => 400.4,
+                                            'change'=> 7.3,
+                                            'direction' => 'up',
+                                        ],
+                                        [
+                                            'symbol' => 'NFLX',
+                                            'name'   => 'Netflix',
+                                            'flag'   => 'us',
+                                            'category' => 'stocks',
+                                            'sell'  => 100,
+                                            'buy'   => 100.1,
+                                            'change'=> -0.8,
+                                            'direction' => 'down',
+                                        ],
+                                        [
+                                            'symbol' => 'AMZN',
+                                            'name'   => 'Amazon',
+                                            'flag'   => 'us',
+                                            'category' => 'stocks',
+                                            'sell'  => 220,
+                                            'buy'   => 220.2,
+                                            'change'=> 1.5,
+                                            'direction' => 'up',
+                                        ],
                                         // agrega más aquí...
                                     ];
                                 @endphp
 
                                 @foreach ($markets as $market)
-                                    <tr class="market-row"
+                                    <tr class="market-row" style="cursor: pointer;"
+                                        data-symbol="{{ $market['symbol'] }}"
+                                        data-name="{{ $market['name'] }}"
+                                        data-price="{{ $market['sell'] }}"
                                         data-category="{{ $market['category'] }}"
                                         data-search="{{ strtolower($market['symbol'].' '.$market['name']) }}">
                                         {{-- Market (icono + nombre) --}}
@@ -411,7 +579,8 @@
                                                     </span>
                                                 </div>
                                                 <div class="d-flex flex-column">
-                                                    <span class="fw-semibold">{{ $market['symbol'] }}</span>
+                                                    <button type="button" class="btn btn-link text-reset text-start fw-semibold p-0 m-0"
+                                                            aria-haspopup="dialog">{{ $market['symbol'] }}</button>
                                                     <small class="text-muted">{{ $market['name'] }}</small>
                                                 </div>
                                             </div>
@@ -744,6 +913,29 @@
         </div>
         @include('layouts.footers.auth.footer')
     </div>
+
+    {{-- ================== GRÁFICA DEL ACTIVO ================== --}}
+    <style>
+        /* El menú lateral queda por encima de los modales si no se baja */
+        body.modal-open .sidenav { z-index: 1030 !important; }
+    </style>
+    <div class="modal fade" id="marketChartModal" tabindex="-1" aria-labelledby="marketChartTitle" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <div>
+                        <h5 class="modal-title" id="marketChartTitle"></h5>
+                        <span class="badge bg-warning text-dark">Datos simulados</span>
+                        <span class="text-sm ms-2" id="marketChartChange"></span>
+                    </div>
+                    <button type="button" class="btn-close bg-dark" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body p-3">
+                    <div id="marketChart" style="height: 420px;"></div>
+                </div>
+            </div>
+        </div>
+    </div>
 @endsection
 
 
@@ -841,6 +1033,13 @@
     <script src="https://code.highcharts.com/stock/modules/accessibility.js"></script>
 
 <script>
+    // Va dentro de cada gráfica para que también salga al exportarla como imagen
+    const SIMULATED_SUBTITLE = {
+        text: 'Datos simulados',
+        align: 'left',
+        style: { color: '#fbbf24', fontSize: '13px', fontWeight: 'bold' }
+    };
+
     // =========
     // Funciones generadoras
     // =========
@@ -929,6 +1128,7 @@
             chart: {
                 backgroundColor: '#111827'
             },
+            subtitle: SIMULATED_SUBTITLE,
             rangeSelector: {
                 selected: 3,
                 inputEnabled: false,
@@ -1013,6 +1213,7 @@
             chart: {
                 backgroundColor: '#111827'
             },
+            subtitle: SIMULATED_SUBTITLE,
             rangeSelector: {
                 selected: 3,
                 inputEnabled: false,
@@ -1095,6 +1296,114 @@
 
 
 
+
+{{-- ================== JAVASCRIPT gráfica por activo ================== --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const DAYS = 180;
+    const DAY_MS = 24 * 60 * 60 * 1000;
+
+    const modalEl  = document.getElementById('marketChartModal');
+    const titleEl  = document.getElementById('marketChartTitle');
+    const changeEl = document.getElementById('marketChartChange');
+    const modal    = new bootstrap.Modal(modalEl);
+
+    const seriesBySymbol = {}; // misma gráfica si se vuelve a abrir el activo
+    let selected = null;
+    let chart = null;
+
+    // Sube y baja al azar, y termina en el valor que muestra la tabla
+    function generateSeries(lastPrice) {
+        const today = Math.floor(Date.now() / DAY_MS) * DAY_MS;
+        const data = [];
+        let price = lastPrice;
+
+        for (let i = 0; i < DAYS; i++) {
+            data.unshift([today - i * DAY_MS, +price.toPrecision(6)]);
+            price /= 1 + (Math.random() - 0.5) * 0.04;
+        }
+
+        return data;
+    }
+
+    function showChange(min, max) {
+        const visible = selected.data.filter(([time]) => time >= min && time <= max);
+        if (visible.length < 2) {
+            changeEl.textContent = '';
+            return;
+        }
+
+        const change = (visible[visible.length - 1][1] / visible[0][1] - 1) * 100;
+        changeEl.textContent = (change >= 0 ? '▲ ' : '▼ ') + Math.abs(change).toFixed(2) + '% en el periodo';
+        changeEl.classList.toggle('text-success', change >= 0);
+        changeEl.classList.toggle('text-danger', change < 0);
+    }
+
+    document.querySelectorAll('.market-row').forEach(row => {
+        row.addEventListener('click', function () {
+            const { symbol, name, price } = this.dataset;
+            seriesBySymbol[symbol] ??= generateSeries(Number(price));
+            selected = { symbol, data: seriesBySymbol[symbol] };
+
+            titleEl.textContent = symbol + ' · ' + name;
+            modal.show();
+        });
+    });
+
+    // Se dibuja con el modal ya visible para que tome el ancho correcto
+    modalEl.addEventListener('shown.bs.modal', function () {
+        chart = Highcharts.stockChart('marketChart', {
+            chart: { backgroundColor: '#111827', marginRight: 64 },
+            subtitle: SIMULATED_SUBTITLE,
+            rangeSelector: {
+                selected: 2,
+                inputEnabled: false,
+                buttons: [
+                    { type: 'week',  count: 1, text: '1 sem' },
+                    { type: 'month', count: 1, text: '1 mes' },
+                    { type: 'month', count: 3, text: '3 meses' },
+                    { type: 'all',             text: 'Todo' }
+                ],
+                buttonTheme: { width: 60 }
+            },
+            xAxis: {
+                labels: { style: { color: '#e5e7eb' } },
+                events: {
+                    afterSetExtremes: e => showChange(e.min, e.max)
+                }
+            },
+            yAxis: {
+                labels: { align: 'left', x: 8, y: 4, style: { color: '#e5e7eb' } },
+                gridLineColor: '#1f2937'
+            },
+            series: [{
+                type: 'area',
+                name: selected.symbol,
+                data: selected.data,
+                threshold: null,
+                color: '#38bdf8',
+                fillOpacity: 0.15,
+                lineWidth: 2,
+                label: { enabled: false }
+            }],
+            navigator: {
+                maskFill: 'rgba(56,189,248,0.2)',
+                series: { label: { enabled: false } }
+            },
+            credits: { enabled: false }
+        });
+
+        const { min, max } = chart.xAxis[0].getExtremes();
+        showChange(min, max);
+    });
+
+    modalEl.addEventListener('hidden.bs.modal', function () {
+        chart?.destroy();
+        chart = null;
+        changeEl.textContent = '';
+    });
+});
+</script>
 
 {{-- ================== JAVASCRIPT buscador================== --}}
 <script>
