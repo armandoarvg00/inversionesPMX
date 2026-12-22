@@ -297,6 +297,7 @@
                                 <li><a class="dropdown-item market-filter-option" data-filter="crypto" href="#">Crypto</a></li>
                                 <li><a class="dropdown-item market-filter-option" data-filter="indices" href="#">Indices</a></li>
                                 <li><a class="dropdown-item market-filter-option" data-filter="commodities" href="#">Commodities</a></li>
+                                <li><a class="dropdown-item market-filter-option" data-filter="stocks" href="#">Stocks</a></li>
                             </ul>
                         </div>
                     </div>
@@ -400,7 +401,7 @@
                                         // Valores de demostración, no son precios de mercado
                                         [
                                             'symbol' => 'EURUSD',
-                                            'name'   => 'Euro / US Dollar',
+                                            'name'   => 'Euro / Dólar',
                                             'flag'   => 'eu',
                                             'category' => 'forex',
                                             'sell'  => 1.1,
@@ -410,7 +411,7 @@
                                         ],
                                         [
                                             'symbol' => 'USDMXN',
-                                            'name'   => 'US Dollar / Mexican Peso',
+                                            'name'   => 'Dólar / Peso mexicano',
                                             'flag'   => 'us',
                                             'category' => 'forex',
                                             'sell'  => 18,
@@ -450,7 +451,7 @@
                                         ],
                                         [
                                             'symbol' => 'XAUUSD',
-                                            'name'   => 'Oro / US Dollar',
+                                            'name'   => 'Oro / Dólar',
                                             'flag'   => 'gold',
                                             'category' => 'commodities',
                                             'sell'  => 4000,
@@ -460,7 +461,7 @@
                                         ],
                                         [
                                             'symbol' => 'XAGUSD',
-                                            'name'   => 'Plata / US Dollar',
+                                            'name'   => 'Plata / Dólar',
                                             'flag'   => 'silver',
                                             'category' => 'commodities',
                                             'sell'  => 50,
@@ -614,6 +615,10 @@
                                         </td>
                                     </tr>
                                 @endforeach
+
+                                <tr id="marketsEmpty" class="d-none">
+                                    <td colspan="4" class="text-center text-muted py-4">No hay activos que coincidan.</td>
+                                </tr>
 
                             </tbody>
                         </table>
@@ -1402,6 +1407,52 @@ document.addEventListener('DOMContentLoaded', function () {
         chart = null;
         changeEl.textContent = '';
     });
+});
+</script>
+
+{{-- ================== JAVASCRIPT buscador y filtro de activos ================== --}}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const searchInput = document.getElementById('marketSearch');
+    const filterLabel = document.getElementById('marketFilterLabel');
+    const filterLinks = document.querySelectorAll('.market-filter-option');
+    const rows        = document.querySelectorAll('.market-row');
+    const emptyRow    = document.getElementById('marketsEmpty');
+
+    let category = 'all';
+
+    // "maiz" también encuentra "Maíz"
+    const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+    function applyFilters() {
+        const query = normalize(searchInput.value.trim());
+        let visible = 0;
+
+        rows.forEach(row => {
+            const show = (category === 'all' || row.dataset.category === category)
+                && normalize(row.dataset.search).includes(query);
+            row.classList.toggle('d-none', !show);
+            if (show) visible++;
+        });
+
+        emptyRow.classList.toggle('d-none', visible > 0);
+    }
+
+    searchInput.addEventListener('input', applyFilters);
+
+    filterLinks.forEach(link => {
+        link.addEventListener('click', function (e) {
+            e.preventDefault();
+            filterLinks.forEach(l => l.classList.remove('active'));
+            this.classList.add('active');
+
+            category = this.dataset.filter;
+            filterLabel.textContent = this.textContent.trim();
+            applyFilters();
+        });
+    });
+
+    applyFilters(); // el navegador puede conservar el texto al recargar
 });
 </script>
 
