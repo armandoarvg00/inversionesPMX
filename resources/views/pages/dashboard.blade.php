@@ -313,8 +313,9 @@
                             <tbody>
                                 <tr>
                                     <td>Market</td>
-                                    <td>Sell</td>
-                                    <td>Buy</td>
+                                    <td class="text-end">Sell</td>
+                                    <td class="text-center">Change</td>
+                                    <td class="text-end pe-3">Buy</td>
                                 </tr>
                                 @php
                                     $markets = [
@@ -582,7 +583,7 @@
                                                 <div class="d-flex flex-column">
                                                     <button type="button" class="btn btn-link text-reset text-start fw-semibold p-0 m-0"
                                                             aria-haspopup="dialog">{{ $market['symbol'] }}</button>
-                                                    <small class="text-muted">{{ $market['name'] }}</small>
+                                                    <small class="text-muted text-wrap">{{ $market['name'] }}</small>
                                                 </div>
                                             </div>
                                         </td>
@@ -937,6 +938,12 @@
                 </div>
                 <div class="modal-body p-3">
                     <div id="marketChart" style="height: 420px;"></div>
+                    <p class="text-center font-weight-bold my-3" id="tradeStatus"></p>
+                    <div class="d-flex gap-2" id="tradeOpenButtons">
+                        <button type="button" class="btn btn-success flex-fill mb-0" data-side="buy">Comprar</button>
+                        <button type="button" class="btn btn-danger flex-fill mb-0" data-side="sell">Vender</button>
+                    </div>
+                    <button type="button" class="btn btn-dark w-100 mb-0 d-none" id="tradeClose">Cerrar operación</button>
                 </div>
             </div>
         </div>
@@ -1307,25 +1314,39 @@
 document.addEventListener('DOMContentLoaded', function () {
     const DAYS = 180;
     const DAY_MS = 24 * 60 * 60 * 1000;
+    const TICK_MS = 1000;      // cada cuánto avanza la gráfica con una operación abierta
+    const LIVE_POINTS = 40;    // cuántos puntos se ven mientras avanza
 
     const modalEl  = document.getElementById('marketChartModal');
     const titleEl  = document.getElementById('marketChartTitle');
     const changeEl = document.getElementById('marketChartChange');
     const modal    = new bootstrap.Modal(modalEl);
 
+    const tradeStatus      = document.getElementById('tradeStatus');
+    const tradeOpenButtons = document.getElementById('tradeOpenButtons');
+    const tradeClose       = document.getElementById('tradeClose');
+
     const seriesBySymbol = {}; // misma gráfica si se vuelve a abrir el activo
     let selected = null;
     let chart = null;
+    let trade = null; // operación abierta: { side, entry, timer }
+
+    // Highcharts muestra las fechas en UTC; así se ve la hora local
+    const localNow = () => Date.now() - new Date().getTimezoneOffset() * 60 * 1000;
+
+    const randomStep = (price, size) => price * (1 + (Math.random() - 0.5) * size);
+
+    const lastPrice = () => selected.data[selected.data.length - 1][1];
 
     // Sube y baja al azar, y termina en el valor que muestra la tabla
-    function generateSeries(lastPrice) {
-        const today = Math.floor(Date.now() / DAY_MS) * DAY_MS;
+    function generateSeries(finalPrice) {
+        const today = Math.floor(localNow() / DAY_MS) * DAY_MS;
         const data = [];
-        let price = lastPrice;
+        let price = finalPrice;
 
         for (let i = 0; i < DAYS; i++) {
             data.unshift([today - i * DAY_MS, +price.toPrecision(6)]);
-            price /= 1 + (Math.random() - 0.5) * 0.04;
+            price = randomStep(price, 0.04);
         }
 
         return data;
@@ -1343,6 +1364,66 @@ document.addEventListener('DOMContentLoaded', function () {
         changeEl.classList.toggle('text-success', change >= 0);
         changeEl.classList.toggle('text-danger', change < 0);
     }
+
+    // ---------- Operación simulada ----------
+    function showTrade(closed) {
+        const change = (lastPrice() / trade.entry - 1) * 100;
+        const result = trade.side === 'buy' ? change : -change; // al vender se gana si baja
+        const state  = closed
+            ? 'Operación cerrada: ' + (result >= 0 ? 'ganaste ' : 'perdiste ')
+            : (result >= 0 ? 'Ganando ' : 'Perdiendo ');
+
+        tradeStatus.textContent = (trade.side === 'buy' ? 'Compra' : 'Venta')
+            + ' en ' + trade.entry + ' · Actual ' + lastPrice()
+            + ' · ' + state + Math.abs(result).toFixed(2) + '%';
+        tradeStatus.classList.toggle('text-success', result >= 0);
+        tradeStatus.classList.toggle('text-danger', result < 0);
+    }
+
+    function tick() {
+        const point = [localNow(), +randomStep(lastPrice(), 0.01).toPrecision(6)];
+        selected.data.push(point);
+        chart.series[0].addPoint(point, false);
+        chart.xAxis[0].setExtremes(selected.data[selected.data.length - LIVE_POINTS][0], point[0], true, false);
+        showTrade(false);
+    }
+
+    function openTrade(side) {
+        trade = { side, entry: lastPrice(), timer: setInterval(tick, TICK_MS) };
+
+        chart.yAxis[0].removePlotLine('entry');
+        chart.yAxis[0].addPlotLine({
+            id: 'entry',
+            value: trade.entry,
+            color: side === 'buy' ? '#22c55e' : '#ef4444',
+            dashStyle: 'Dash',
+            width: 2,
+            zIndex: 5,
+            label: { text: side === 'buy' ? 'Compra' : 'Venta', style: { color: '#e5e7eb' } }
+        });
+
+        tradeOpenButtons.classList.add('d-none');
+        tradeOpenButtons.classList.remove('d-flex');
+        tradeClose.classList.remove('d-none');
+        tick();
+    }
+
+    function closeTrade() {
+        if (!trade) return;
+        clearInterval(trade.timer);
+        showTrade(true);
+        trade = null;
+
+        tradeOpenButtons.classList.add('d-flex');
+        tradeOpenButtons.classList.remove('d-none');
+        tradeClose.classList.add('d-none');
+    }
+
+    tradeOpenButtons.addEventListener('click', function (e) {
+        const side = e.target.dataset.side;
+        if (side && chart && !trade) openTrade(side);
+    });
+    tradeClose.addEventListener('click', closeTrade);
 
     document.querySelectorAll('.market-row').forEach(row => {
         row.addEventListener('click', function () {
@@ -1384,7 +1465,8 @@ document.addEventListener('DOMContentLoaded', function () {
             series: [{
                 type: 'area',
                 name: selected.symbol,
-                data: selected.data,
+                data: selected.data.slice(),
+                dataGrouping: { enabled: false },
                 threshold: null,
                 color: '#38bdf8',
                 fillOpacity: 0.15,
@@ -1402,7 +1484,11 @@ document.addEventListener('DOMContentLoaded', function () {
         showChange(min, max);
     });
 
+    // Cerrar la ventana también cierra la operación
+    modalEl.addEventListener('hide.bs.modal', closeTrade);
+
     modalEl.addEventListener('hidden.bs.modal', function () {
+        tradeStatus.textContent = '';
         chart?.destroy();
         chart = null;
         changeEl.textContent = '';
